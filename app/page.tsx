@@ -18,6 +18,7 @@ export default function Home() {
   const [password, setPassword] = useState("");
   const [authMode, setAuthMode] = useState<"login" | "signup">("login");
   const [employees, setEmployees] = useState<Employee[]>([]);
+  const [employeeSearch, setEmployeeSearch] = useState("");
   const [entries, setEntries] = useState<Entry[]>([]);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -105,7 +106,27 @@ export default function Home() {
     </section>
     <section className="grid">
       <form className="panel" onSubmit={addEmployee}><h2>＋ Add employee</h2><p className="muted">Create each worker only once.</p><label>Employee name<input value={name} onChange={e => setName(e.target.value)} placeholder="Enter employee name" required /></label><label>Phone (optional)<input value={phone} onChange={e => setPhone(e.target.value)} placeholder="Phone number" /></label><button disabled={busy}>Save employee</button></form>
-      <form className="panel" onSubmit={addEntry}><h2>＋ Daily entry</h2><p className="muted">Record each item separately. No fixed ratio.</p><label>Employee<select value={employeeId} onChange={e => setEmployeeId(e.target.value)} required><option value="">Select employee</option>{employees.map(x => <option key={x.id} value={x.id}>{x.name}</option>)}</select></label><label>Date<input type="date" value={entryDate} onChange={e => setEntryDate(e.target.value)} required /></label><label>Entry type<select value={entryType} onChange={e => setEntryType(e.target.value as Entry["entry_type"])}><option value="beedi_received">Beedis collected (numbers)</option><option value="tobacco_issued">Tobacco issued (KG)</option><option value="leaf_issued">Leaf issued (KG)</option></select></label><label>Quantity<input type="number" min="0.001" step="0.001" value={quantity} onChange={e => setQuantity(e.target.value)} placeholder={entryType === "beedi_received" ? "Number of beedis" : "Quantity in KG"} required /></label><label>Note (optional)<input value={note} onChange={e => setNote(e.target.value)} placeholder="Any note" /></label><button disabled={busy || employees.length === 0}>Save daily entry</button>{employees.length === 0 && <small className="hint">First add an employee.</small>}</form>
+      <form className="panel" onSubmit={addEntry}><h2>＋ Daily entry</h2><p className="muted">Record each item separately. No fixed ratio.</p><label>Search Employee
+<input
+  list="employee-options"
+  value={employeeSearch}
+  onChange={e => {
+    const value = e.target.value;
+    setEmployeeSearch(value);
+    const match = employees.find(
+      x => x.name.toLowerCase() === value.trim().toLowerCase()
+    );
+    setEmployeeId(match?.id || "");
+  }}
+  placeholder="Type employee name..."
+  required
+/>
+<datalist id="employee-options">
+  {employees.map(x => (
+    <option key={x.id} value={x.name} />
+  ))}
+</datalist>
+</label><label>Date<input type="date" value={entryDate} onChange={e => setEntryDate(e.target.value)} required /></label><label>Entry type<select value={entryType} onChange={e => setEntryType(e.target.value as Entry["entry_type"])}><option value="beedi_received">Beedis collected (numbers)</option><option value="tobacco_issued">Tobacco issued (KG)</option><option value="leaf_issued">Leaf issued (KG)</option></select></label><label>Quantity<input type="number" min="0.001" step="0.001" value={quantity} onChange={e => setQuantity(e.target.value)} placeholder={entryType === "beedi_received" ? "Number of beedis" : "Quantity in KG"} required /></label><label>Note (optional)<input value={note} onChange={e => setNote(e.target.value)} placeholder="Any note" /></label><button disabled={busy || employees.length === 0}>Save daily entry</button>{employees.length === 0 && <small className="hint">First add an employee.</small>}</form>
     </section>
     <section className="panel report"><div className="reportHead"><div><h2>Daily report</h2><p className="muted">View records for a selected date.</p></div><label className="dateFilter">Date<input type="date" value={filterDate} onChange={e => setFilterDate(e.target.value)} /></label></div>
       <div className="miniStats"><div><span>Beedis collected</span><b>{fmt(totals.dayBeedi, 0)}</b></div><div><span>Tobacco issued</span><b>{fmt(totals.dayTobacco)} KG</b></div><div><span>Leaf issued</span><b>{fmt(totals.dayLeaf)} KG</b></div></div>
