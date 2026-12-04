@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { supabase, supabaseReady } from "@/lib/supabase";
+import { supabase, supabaseReady } from "../supabase";
 
 type Employee = { id: string; name: string; phone: string | null; active: boolean };
 type Entry = {
