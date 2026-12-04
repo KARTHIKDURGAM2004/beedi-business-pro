@@ -19,6 +19,7 @@ export default function Home() {
   const [authMode, setAuthMode] = useState<"login" | "signup">("login");
   const [employees, setEmployees] = useState<Employee[]>([]);
   const [employeeSearch, setEmployeeSearch] = useState("");
+  const [employeeListSearch, setEmployeeListSearch] = useState("");
   const [entries, setEntries] = useState<Entry[]>([]);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -132,7 +133,36 @@ export default function Home() {
       <div className="miniStats"><div><span>Beedis collected</span><b>{fmt(totals.dayBeedi, 0)}</b></div><div><span>Tobacco issued</span><b>{fmt(totals.dayTobacco)} KG</b></div><div><span>Leaf issued</span><b>{fmt(totals.dayLeaf)} KG</b></div></div>
       <div className="tableWrap"><table><thead><tr><th>Employee</th><th>Type</th><th>Quantity</th><th>Note</th></tr></thead><tbody>{filtered.map(x => <tr key={x.id}><td>{x.employees?.name || "Employee"}</td><td>{x.entry_type === "beedi_received" ? "Beedis collected" : x.entry_type === "tobacco_issued" ? "Tobacco issued" : "Leaf issued"}</td><td>{fmt(x.quantity, x.entry_type === "beedi_received" ? 0 : 3)} {x.entry_type === "beedi_received" ? "Nos." : "KG"}</td><td>{x.note || "—"}</td></tr>)}{filtered.length === 0 && <tr><td colSpan={4} className="empty">No entries for this date.</td></tr>}</tbody></table></div>
     </section>
-    <section className="panel history"><h2>Employee list</h2><div className="employeeList">{employees.map(x => <div key={x.id}><span>{x.name}</span><small>{x.phone || "No phone added"}</small></div>)}{employees.length === 0 && <p className="empty">No employees added yet.</p>}</div></section>
-    <footer>Data is saved to your Supabase database. Keep your project keys private.</footer>
-  </main>;
+    <section className="panel history"><h2>Employee list</h2><div className="employeeList">{employees.map(x => <div key={x.id}><span>{x.name}</span><small>{x.phone || <section className="panel history">
+  <h2>Employee list</h2>
+  <input
+    type="search"
+    value={employeeListSearch}
+    onChange={e => setEmployeeListSearch(e.target.value)}
+    placeholder="Search employee name or phone..."
+  />
+  <div className="employeeList">
+    {employees
+      .filter(x =>
+        `${x.name} ${x.phone || ""}`
+          .toLowerCase()
+          .includes(employeeListSearch.toLowerCase().trim())
+      )
+      .map(x => (
+        <div key={x.id}>
+          <span>{x.name}</span>
+          <small>{x.phone || "No phone added"}</small>
+        </div>
+      ))}
+    {employees.length === 0 && (
+      <p className="empty">No employees added yet.</p>
+    )}
+    {employees.length > 0 &&
+      !employees.some(x =>
+        `${x.name} ${x.phone || ""}`
+          .toLowerCase()
+          .includes(employeeListSearch.toLowerCase().trim())
+      ) && <p className="empty">No matching employees found.</p>}
+  </div>
+</section>
 }
