@@ -153,7 +153,42 @@ export default function Home() {
     </section>
     <section className="panel report"><div className="reportHead"><div><h2>Daily report</h2><p className="muted">View records for a selected date.</p></div><label className="dateFilter">Date<input type="date" value={filterDate} onChange={e => setFilterDate(e.target.value)} /></label></div>
       <div className="miniStats"><div><span>Beedis collected</span><b>{fmt(totals.dayBeedi, 0)}</b></div><div><span>Tobacco issued</span><b>{fmt(totals.dayTobacco)} KG</b></div><div><span>Leaf issued</span><b>{fmt(totals.dayLeaf)} KG</b></div></div>
-      <div className="tableWrap"><table><thead><tr><th>Employee</th><th>Type</th><th>Quantity</th><th>Note</th></tr></thead><tbody>{filtered.map(x => <tr key={x.id}><td>{x.employees?.name || "Employee"}</td><td>{x.entry_type === "beedi_received" ? "Beedis collected" : x.entry_type === "tobacco_issued" ? "Tobacco issued" : "Leaf issued"}</td><td>{fmt(x.quantity, x.entry_type === "beedi_received" ? 0 : 3)} {x.entry_type === "beedi_received" ? "Nos." : "KG"}</td><td>{x.note || "—"}</td></tr>)}{filtered.length === 0 && <tr><td colSpan={4} className="empty">No entries for this date.</td></tr>}</tbody></table></div>
+      <div className="tableWrap">
+<div className="tableWrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Employee Name</th>
+        <th>Beedi</th>
+        <th>Thambaku (KG)</th>
+        <th>Aaku (KG)</th>
+      </tr>
+    </thead>
+    <tbody>
+      {dailyEmployeeReport.map(x => (
+        <tr key={x.id}>
+          <td>{x.name}</td>
+          <td>{fmt(x.beedi, 0)}</td>
+          <td>{fmt(x.tobacco)}</td>
+          <td>{fmt(x.leaf)}</td>
+        </tr>
+      ))}
+      <tr>
+        <th>Total</th>
+        <th>{fmt(totals.dayBeedi, 0)}</th>
+        <th>{fmt(totals.dayTobacco)}</th>
+        <th>{fmt(totals.dayLeaf)}</th>
+      </tr>
+      {dailyEmployeeReport.length === 0 && (
+        <tr>
+          <td colSpan={4} className="empty">
+            No entries for this date.
+          </td>
+        </tr>
+      )}
+    </tbody>
+  </table>
+</div>
     </section>
     <section className="panel history"><h2>Employee list</h2><div className="employeeList">{employees.map(x => <div key={x.id}><span>{x.name}</span><small>{x.phone || <section className="panel history">
   <h2>Employee list</h2>
