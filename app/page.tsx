@@ -153,7 +153,7 @@ export default function Home() {
     </section>
     <section className="panel report"><div className="reportHead"><div><h2>Daily report</h2><p className="muted">View records for a selected date.</p></div><label className="dateFilter">Date<input type="date" value={filterDate} onChange={e => setFilterDate(e.target.value)} /></label></div>
       <div className="miniStats"><div><span>Beedis collected</span><b>{fmt(totals.dayBeedi, 0)}</b></div><div><span>Tobacco issued</span><b>{fmt(totals.dayTobacco)} KG</b></div><div><span>Leaf issued</span><b>{fmt(totals.dayLeaf)} KG</b></div></div>
-      <div className="tableWrap">
+
 <div className="tableWrap">
   <table>
     <thead>
