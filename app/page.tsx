@@ -190,14 +190,16 @@ export default function Home() {
   </table>
 </div>
     </section>
-    <section className="panel history"><h2>Employee list</h2><div className="employeeList">{employees.map(x => <div key={x.id}><span>{x.name}</span><small>{x.phone || <section className="panel history">
+   <section className="panel history">
   <h2>Employee list</h2>
+
   <input
     type="search"
     value={employeeListSearch}
     onChange={e => setEmployeeListSearch(e.target.value)}
     placeholder="Search employee name or phone..."
   />
+
   <div className="employeeList">
     {employees
       .filter(x =>
@@ -211,15 +213,18 @@ export default function Home() {
           <small>{x.phone || "No phone added"}</small>
         </div>
       ))}
+
     {employees.length === 0 && (
       <p className="empty">No employees added yet.</p>
     )}
+
     {employees.length > 0 &&
       !employees.some(x =>
         `${x.name} ${x.phone || ""}`
           .toLowerCase()
           .includes(employeeListSearch.toLowerCase().trim())
-      ) && <p className="empty">No matching employees found.</p>}
+      ) && (
+        <p className="empty">No matching employees found.</p>
+      )}
   </div>
 </section>
-}
