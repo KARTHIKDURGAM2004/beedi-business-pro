@@ -92,6 +92,28 @@ export default function Home() {
     return { beedi: sum("beedi_received"), tobacco: sum("tobacco_issued"), leaf: sum("leaf_issued"),
       dayBeedi: sum("beedi_received", filtered), dayTobacco: sum("tobacco_issued", filtered), dayLeaf: sum("leaf_issued", filtered) };
   }, [entries, filtered]);
+  
+  const dailyEmployeeReport = useMemo(() => {
+    return employees.map(emp => {
+      const rows = filtered.filter(x => x.employee_id === emp.id);
+
+      return {
+        id: emp.id,
+        name: emp.name,
+        beedi: rows
+          .filter(x => x.entry_type === "beedi_received")
+          .reduce((sum, x) => sum + Number(x.quantity), 0),
+        tobacco: rows
+          .filter(x => x.entry_type === "tobacco_issued")
+          .reduce((sum, x) => sum + Number(x.quantity), 0),
+        leaf: rows
+          .filter(x => x.entry_type === "leaf_issued")
+          .reduce((sum, x) => sum + Number(x.quantity), 0),
+      };
+    }).filter(x => x.beedi > 0 || x.tobacco > 0 || x.leaf > 0);
+  }, [employees, filtered]);
+
+  
 
   if (!supabaseReady) return <main className="setup"><div className="panel"><div className="logo">BC</div><h1>Beedi Company Management</h1><p className="muted">Supabase connection is not configured yet.</p><ol><li>Open the project folder.</li><li>Copy <code>.env.example</code> to <code>.env.local</code>.</li><li>Paste your Supabase Project URL and anon/publishable key.</li><li>Run <code>npm install</code> and <code>npm run dev</code>.</li></ol><p>Full setup steps are in README.md.</p></div></main>;
 
